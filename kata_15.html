@@ -1,0 +1,32 @@
+<html >
+<head></head>
+<body>
+<script>
+function howManyTimes(time1,time2){
+  let start = new Date(time1);
+  let end = new Date(time2);
+  let now = new Date(start);
+  let count = 0;
+  while(now < end){
+    let h = now.getHours() % 12 || 12;
+    let m = now.getMinutes();
+    let s = now.getSeconds();
+    if(m == 0 && s < h){
+         count++; 
+    }
+    if(m == 30 && s == 0){ 
+        count++; 
+    }
+    now.setSeconds(now.getSeconds() + 1);
+  }
+  return count;
+}
+console.log("12:00:00 - 12:00:01 → " + howManyTimes("2016-08-14 12:00:00","2016-08-14 12:00:01"));
+console.log("12:00:00 - 12:00:11 → " + howManyTimes("2016-08-14 12:00:00","2016-08-14 12:00:11"));
+console.log("12:00:00 - 12:01:00 → " + howManyTimes("2016-08-14 12:00:00","2016-08-14 12:01:00"));
+console.log("12:00:00 - 12:30:00 → " + howManyTimes("2016-08-14 12:00:00","2016-08-14 12:30:00"));
+console.log("12:00:00 - 12:31:00 → " + howManyTimes("2016-08-14 12:00:00","2016-08-14 12:31:00"));
+console.log("12:00:00 - 13:01:00 → " + howManyTimes("2016-08-14 12:00:00","2016-08-14 13:01:00"));
+</script>
+</body>
+</html>

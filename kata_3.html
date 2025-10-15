@@ -1,0 +1,40 @@
+<html>
+<head></head>
+<body>
+<script>
+function whatCentury(year) {
+  let years = Number(year);
+  let cent = years / 100;
+
+  if (years % 100 != 0) {
+    cent = parseInt(cent) + 1;
+  } else {
+    cent = parseInt(cent);
+  }
+
+  let ending = "th";
+  let lasttwo = cent % 100;
+
+  if (lasttwo != 11 && lasttwo != 12 && lasttwo != 13) {
+    let last = cent % 10;
+    if (last == 1) {
+      ending = "st";
+    } else if (last == 2) {
+      ending = "nd";
+    } else if (last == 3) {
+      ending = "rd";
+    }
+  }
+
+  return cent + ending;
+}
+
+console.log('1999 -> ' + whatCentury("1999") );
+console.log('2011 -> ' + whatCentury("2011") );
+console.log('2154 -> ' + whatCentury("2154") );
+console.log('2259 -> ' + whatCentury("2259"));
+console.log('1124 -> ' + whatCentury("1124") );
+console.log('2000 -> ' + whatCentury("2000") );
+</script>
+</body>
+</html>

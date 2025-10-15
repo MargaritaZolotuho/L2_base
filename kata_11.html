@@ -1,0 +1,17 @@
+<html>
+<head></head>
+<body>
+<script>
+function domainName(url){
+  url = url.replace("http://", "");
+  url = url.replace("https://", "");
+  url = url.replace("www.", "");
+  let part = url.split(".");
+  return part[0];
+}
+console.log('http://github.com/carbonfive/raygun → ' + domainName("http://github.com/carbonfive/raygun"));
+console.log('http://www.zombie-bites.com → ' + domainName("http://www.zombie-bites.com"));
+console.log('https://www.cnet.com → ' + domainName("https://www.cnet.com") );
+</script>
+</body>
+</html>

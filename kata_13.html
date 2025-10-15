@@ -1,0 +1,21 @@
+<html>
+<head></head>
+<body>
+<script>
+function hexStringToRGB(hexString) {
+  let h = hexString.replace("#", "");
+  let keys = ["r", "g", "b"];
+  let map = new Map();
+  let ind = 0;
+  for (let i = 0; i < h.length; i += 2) {
+    let part = h[i] + h[i + 1];
+    map.set(keys[ind], Number("0x" + part));
+    ind++;
+  }
+  return Object.fromEntries(map);
+}
+let result = hexStringToRGB("#FF9933");
+console.log("#FF9933 : " + result.r + ", g: " + result.g + ", b: " + result.b );
+</script>
+</body>
+</html>

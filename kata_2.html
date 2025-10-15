@@ -1,0 +1,21 @@
+<html>
+<head></head>
+<body >
+<script>
+function ipv4Parser(ip, mask) {
+  let ipArr = ip.split('.').map(Number);
+  let maskArr = mask.split('.').map(Number);
+  let net = [], host = [];
+  for (let i = 0; i < 4; i++) {
+    net.push(ipArr[i] & maskArr[i]);
+    host.push(ipArr[i] & (~maskArr[i] & 255));
+  }
+  return [net.join('.'), host.join('.')];
+}
+
+let r = ipv4Parser("192.168.2.1", "255.255.255.0");
+console.log("IP: 192.168.2.1\nMask: 255.255.255.0");
+console.log("Network: " + r[0] + " Host: " + r[1] );
+</script>
+</body>
+</html>

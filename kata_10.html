@@ -1,0 +1,25 @@
+<html>
+<head></head>
+<body>
+<script>
+function bingo(ticket, win){
+  let wins = 0;
+  for(let i=0;i<ticket.length;i++){
+    let str = ticket[i][0];
+    let num = ticket[i][1];
+    for(let ch of str){
+      if(ch.charCodeAt(0) === num){
+        wins++;
+        break;
+      }
+    }
+  }
+  return (wins >= win) ? "Winner!" : "Loser!";
+}
+
+let t1 = [ ['ABC', 65], ['HGR', 74], ['BYHT', 74] ];
+console.log((t1) + " => " + bingo(t1, 2));
+console.log((t1) + " => " + bingo(t1, 1));
+</script>
+</body>
+</html>

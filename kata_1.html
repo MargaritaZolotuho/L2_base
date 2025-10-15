@@ -1,0 +1,21 @@
+<html>
+<head></head>
+<body>
+<script>
+function hasTwoCubeSums(n) {
+  let count = 0;
+  for (let a = 1; a ** 3 < n; a++) {
+    for (let b = a + 1; a ** 3 + b ** 3 <= n; b++) {
+      if (a ** 3 + b ** 3 === n) {
+        count++;
+        if (count >= 2) return true;
+      }
+    }
+  }
+  return false;
+}
+console.log("1729 -> " + hasTwoCubeSums(1729) );
+console.log("42   -> " + hasTwoCubeSums(42) );
+</script>
+</body>
+</html>

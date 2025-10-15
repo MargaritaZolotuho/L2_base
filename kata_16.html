@@ -1,0 +1,59 @@
+<html>
+<head></head>
+<body>
+<script>
+Array.prototype.square = function() {
+  let res = [];
+  for (let i = 0; i < this.length; i++){ 
+    res.push(this[i] ** 2);
+  }
+  return res;
+};
+
+Array.prototype.cube = function() {
+  let res = [];
+  for (let i = 0; i < this.length; i++) {
+    res.push(this[i] ** 3);
+  }
+  return res;
+};
+
+Array.prototype.average = function() {
+  if (this.length === 0) return NaN;
+  let sum = 0;
+  for (let i = 0; i < this.length; i++) sum += this[i];
+  return sum / this.length;
+};
+
+Array.prototype.sum = function() {
+  let s = 0;
+  for (let i = 0; i < this.length; i++) s += this[i];
+  return s;
+};
+
+Array.prototype.even = function() {
+  let res = [];
+  for (let i = 0; i < this.length; i++) {
+    if (this[i] % 2 === 0) res.push(this[i]);
+  }
+  return res;
+};
+
+Array.prototype.odd = function() {
+  let res = [];
+  for (let i = 0; i < this.length; i++) {
+    if (this[i] % 2 !== 0) res.push(this[i]);
+  }
+  return res;
+};
+
+let numbers = [1,2,3,4,5];
+console.log("square → " + numbers.square());
+console.log("cube → " + numbers.cube());
+console.log("sum → " + numbers.sum());
+console.log("average → " + numbers.average());
+console.log("even → " + numbers.even());
+console.log("odd → " + numbers.odd());
+</script>
+</body>
+</html>

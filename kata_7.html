@@ -1,0 +1,25 @@
+<html>
+<head></head>
+<body>
+<script>
+function wave(str){
+  let result = [];
+  for(let i=0;i<str.length;i++){
+    if(str[i] === ' ') continue;
+    let word = "";
+    for(let j=0;j<str.length;j++){
+      if(i === j){
+        word += str[j].toUpperCase();
+      } else {
+        word += str[j];
+      }
+    }
+    result.push(word);
+  }
+  return result;
+}
+console.log('"hello" => ' +wave("hello"));
+console.log('" s p a c e s " => ' + wave(" s p a c e s "));
+</script>
+</body>
+</html>

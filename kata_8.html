@@ -1,0 +1,25 @@
+<html>
+<head></head>
+<body >
+<script>
+function expandedForm(num) {
+  let str = String(num);
+  let result = [];
+  let len = str.length;
+  for(let i=0;i<len;i++){
+    if(str[i] !== "0"){
+      let part = str[i];
+      for(let j=0;j<len-i-1;j++){
+        part += "0";
+      }
+      result.push(part);
+    }
+  }
+  return result.join(" + ");
+}
+console.log("12 - " + expandedForm(12));
+console.log("45 -" + expandedForm(45));
+console.log("70304 - " + expandedForm(70304));
+</script>
+</body>
+</html>

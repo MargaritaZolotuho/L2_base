@@ -1,0 +1,26 @@
+<html>
+<head></head>
+<body>
+<script>
+function longest(arr, n) {
+  let used = [];
+  for (let i = 0; i < n; i++) {
+    let max = -1;
+    let index = 0;
+    for (let j = 0; j < arr.length; j++) {
+      let len = arr[j].length;
+      if (len > max && !used.includes(arr[j])) {
+        max = len;
+        index = j;
+      }
+    }
+    used.push(arr[index]);
+  }
+  return used[n-1];
+}
+let arr = ["Hello", "World", "Codewars", "Katas"];
+let n = 3;
+console.log("3-е по длине слово → " + longest(arr, n));
+</script>
+</body>
+</html>

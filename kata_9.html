@@ -1,0 +1,19 @@
+<html >
+<head></head>
+<body>
+<script>
+function solution(str){
+  let chars = str.split('');
+  let res = [];
+  for (let i=0;i<chars.length;i+=2){
+    let first = chars[i];
+    let second = (i+1 < chars.length) ? chars[i+1] : '_';
+    res.push(first + second);
+  }
+  return res;
+}
+console.log("'abc' => " + solution('abc'));
+console.log("'abcdef' => " + solution('abcdef'));
+</script>
+</body>
+</html>
